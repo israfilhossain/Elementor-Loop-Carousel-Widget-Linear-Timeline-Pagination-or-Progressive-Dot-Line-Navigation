@@ -1,0 +1,58 @@
+/* 1. Eliminate Gap & Position Container */
+selector {
+    padding-bottom: 0 !important;
+    margin-bottom: 0 !important;
+}
+
+selector .swiper-pagination {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    bottom: 40px !important;
+    position: absolute !important;
+    left: 50% !important;
+    transform: translateX(-50%);
+    width: auto; /* Changed to auto to fit dots tightly */
+    height: 30px;
+    z-index: 10;
+}
+
+/* 2. The Horizontal Line (Starts/Ends at dots) */
+selector .swiper-pagination::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    /* This calculates the line to start from the first dot's center 
+       and end at the last dot's center regardless of quantity */
+    left: 20px; 
+    right: 20px;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.4);
+    transform: translateY(-50%);
+    z-index: 1;
+}
+
+/* 3. The Dots (Points) */
+selector .swiper-pagination-bullet {
+    width: 6px;
+    height: 6px;
+    background: #fff;
+    opacity: 1;
+    margin: 0 15px !important; /* Spacing between dots */
+    position: relative;
+    z-index: 2;
+    transition: all 0.3s ease;
+}
+
+/* 4. Active Dot (Hollow Ring Effect) */
+selector .swiper-pagination-bullet-active {
+    background: #fff !important;
+    transform: scale(1.4);
+    /* The outer ring */
+    box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.2);
+}
+
+/* 5. Special Fix for Faded Last Dot in your demo */
+selector .swiper-pagination-bullet:last-child {
+    opacity: 0.5; /* Matches the "faded" look in your screenshot */
+}
